@@ -690,7 +690,14 @@ func (b *Builder) writeFeeds() error {
 }
 
 func (b *Builder) writeExtras() error {
-	// CNAME для GitHub Pages (свой домен)
+	// CNAME для GitHub Pages (свой домен).
+	// Если domain не задан — удаляем прежний CNAME: пока файл лежит в папке сайта,
+	// GitHub Pages перенаправляет адрес *.github.io на этот домен.
+	if b.cfg.Domain == "" {
+		if err := os.Remove(filepath.Join(b.outDir, "CNAME")); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+	}
 	if b.cfg.Domain != "" {
 		if err := os.WriteFile(filepath.Join(b.outDir, "CNAME"), []byte(b.cfg.Domain+"\n"), 0o644); err != nil {
 			return err

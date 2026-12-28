@@ -98,8 +98,17 @@ git push -u origin main
 
 2. В репозитории: **Settings → Pages → Source: Deploy from a branch → Branch: `main`, folder `/docs`** → Save.
 3. Через минуту сайт будет на `https://USERNAME.github.io/chelovekovedenie/`.
+4. Если сайт открывается, но браузер уводит на другой домен — проверьте два места:
+   файл `docs/CNAME` в репозитории (его не должно быть, пока домен не работает) и
+   поле **Settings → Pages → Custom domain** (очистите и нажмите Save — настройка
+   хранится в репозитории отдельно от файла).
 
 ## Свой домен
+
+⚠️ **Пока домен не настроен в DNS, поле `domain` в `site.yaml` должно быть пустым.**
+Если файл `docs/CNAME` с доменом лежит в папке сайта, GitHub Pages перенаправляет
+адрес `*.github.io` на этот домен — и сайт «пропадает» (открывается несуществующий адрес).
+При `domain: ""` сборка сама удаляет устаревший `docs/CNAME`.
 
 1. В `site.yaml` укажите `domain: vashdomen.ru` и `base_url: https://vashdomen.ru`, пересоберите.
    При сборке создаётся файл `docs/CNAME` с доменом — GitHub Pages сам его подхватит.

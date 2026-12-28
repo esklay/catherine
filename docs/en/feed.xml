@@ -2,29 +2,29 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>Человековедение — English</title>
-  <link>https://chelovekovedenie.ru/en/library.html</link>
+  <link>https://esklay.github.io/catherine/en/library.html</link>
   <description>Человековедение — антропология внутренней жизни. Индивидуальная и групповая психотерапия, авторские программы, супервизия и библиотека текстов о том, как человек исследует себя.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 28 Dec 2026 07:09:06 +0000</lastBuildDate>
-  <atom:link href="https://chelovekovedenie.ru/en/feed.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>Mon, 28 Dec 2026 10:11:25 +0000</lastBuildDate>
+  <atom:link href="https://esklay.github.io/catherine/en/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>Inner life as a separate landscape</title>
-    <link>https://chelovekovedenie.ru/en/library/inner-life.html</link>
-    <guid>https://chelovekovedenie.ru/en/library/inner-life.html</guid>
+    <link>https://esklay.github.io/catherine/en/library/inner-life.html</link>
+    <guid>https://esklay.github.io/catherine/en/library/inner-life.html</guid>
     <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
     <description>We usually speak of inner life in metaphors: depth, the bottom, the light. But what if we treated it as a territory to be studied — with maps, routes and places it is better not to enter alone.</description>
   </item>
   <item>
     <title>Anxiety is neither an enemy nor a signal of danger</title>
-    <link>https://chelovekovedenie.ru/en/library/anxiety-not-the-enemy.html</link>
-    <guid>https://chelovekovedenie.ru/en/library/anxiety-not-the-enemy.html</guid>
+    <link>https://esklay.github.io/catherine/en/library/anxiety-not-the-enemy.html</link>
+    <guid>https://esklay.github.io/catherine/en/library/anxiety-not-the-enemy.html</guid>
     <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
     <description>Anxiety is usually either suppressed or obeyed. Both approaches leave a person alone with a system that demands attention but does not receive it.</description>
   </item>
   <item>
     <title>What happens in a group when nobody speaks</title>
-    <link>https://chelovekovedenie.ru/en/library/silence-in-group.html</link>
-    <guid>https://chelovekovedenie.ru/en/library/silence-in-group.html</guid>
+    <link>https://esklay.github.io/catherine/en/library/silence-in-group.html</link>
+    <guid>https://esklay.github.io/catherine/en/library/silence-in-group.html</guid>
     <pubDate>Tue, 15 Sep 2026 00:00:00 +0000</pubDate>
     <description>A silence in group work frightens more than any conflict. Why silence is the most informative moment of a meeting, and how to work with it.</description>
   </item>
