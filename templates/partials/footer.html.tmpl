@@ -1,0 +1,42 @@
+{{ define "footer" }}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand-title">{{ .Site.Cfg.Title }}</div>
+      <div class="brand-sub">{{ t "site_subtitle" }}</div>
+      <p class="footer-note">{{ t "footer_note" }}</p>
+      <p class="footer-privacy">{{ template "star" . }} {{ t "footer_privacy" }}</p>
+      <a class="btn btn-sm" href="{{ .Site.Href "contacts.html" }}">{{ t "book" }}</a>
+    </div>
+    <div class="footer-col">
+      <h4>{{ t "nav" }}</h4>
+      <ul>
+        {{- range .Site.Nav }}
+        <li><a href="{{ $.Site.Href .Href }}">{{ .Label }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>{{ t "contacts" }}</h4>
+      <ul>
+        {{- with .Site.Cfg.Contacts.Email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+        {{- with .Site.Cfg.Contacts.Telegram }}<li><a href="{{ . }}" target="_blank" rel="noopener">Telegram</a></li>{{ end }}
+        {{- with .Site.Cfg.Contacts.WhatsApp }}<li><a href="{{ . }}" target="_blank" rel="noopener">WhatsApp</a></li>{{ end }}
+        {{- with .Site.Cfg.Contacts.Phone }}<li><a href="tel:{{ . }}">{{ . }}</a></li>{{ end }}
+        <li class="footer-muted">{{ t "contacts_city" }}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© {{ .Site.Year }} {{ .Site.Author }} · {{ .Site.Cfg.Title }}</span>
+    <div class="footer-bottom-right">
+      <a href="{{ .Site.Href "feed.xml" }}">RSS</a>
+      <div class="langs">
+        {{- range .Site.Langs }}
+        <a class="lang{{ if .Active }} is-active{{ end }}" href="{{ .Href }}">{{ .Label }}</a>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</footer>
+{{ end }}

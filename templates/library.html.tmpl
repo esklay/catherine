@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{ $s := .Site }}{{ $p := .Page }}
+
+<header class="page-hero page-hero--library">
+  <div class="wrap">
+    <div class="page-hero-inner">
+      <div class="page-hero-num reveal">{{ $p.FM.Number }}</div>
+      <div class="page-hero-text">
+        <p class="eyebrow reveal">{{ $p.FM.Kicker }}</p>
+        <h1 class="page-title reveal">{{ $p.FM.Title }}</h1>
+      </div>
+    </div>
+    {{- with $p.FM.Lead }}<p class="page-lead reveal">{{ . }}</p>{{ end }}
+  </div>
+  {{- with $p.FM.Image }}
+  <div class="page-cover reveal">
+    <img src="{{ $s.Prefix }}{{ . }}" alt="{{ $p.FM.ImageAlt }}" loading="lazy">
+  </div>
+  {{- end }}
+</header>
+
+<section class="section section--library-list">
+  <div class="wrap">
+    {{- if .Tags }}
+    <div class="filters" data-filters>
+      <button class="chip is-active" type="button" data-filter="*">{{ t "tags_all" }}<span class="chip-n">{{ len .Articles }}</span></button>
+      {{- range .Tags }}
+      <button class="chip" type="button" data-filter="{{ . }}">{{ . }}</button>
+      {{- end }}
+    </div>
+    {{- end }}
+    <div class="article-grid" data-grid>
+      {{- range .Articles }}
+      {{ template "articleCard" ($s.Card .) }}
+      {{- end }}
+    </div>
+    {{- if $p.Body }}
+    <div class="prose prose--wide library-note reveal">{{ $p.Body }}</div>
+    {{- end }}
+  </div>
+</section>
+
+{{ template "cta" (dict "Site" $s) }}
+{{ end }}

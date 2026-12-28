@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{ $s := .Site }}{{ $a := .Article }}
+
+<article class="article">
+  <header class="article-head">
+    <div class="wrap">
+      <a class="back-link" href="{{ $s.Href "library.html" }}"><span aria-hidden="true">←</span> {{ t "back_to_library" }}</a>
+      <div class="article-meta reveal">
+        {{- with $a.FM.Tag }}<span class="tag-pill">{{ . }}</span>{{ end }}
+        {{- with $a.DateHuman }}<time datetime="{{ $a.DateISO }}">{{ . }}</time>{{ end }}
+        <span class="muted">{{ $a.Minutes }} {{ t "min_read" }}</span>
+      </div>
+      <h1 class="article-title reveal">{{ $a.FM.Title }}</h1>
+      {{- with $a.FM.Lead }}<p class="article-lead reveal">{{ . }}</p>{{ end }}
+    </div>
+  </header>
+
+  {{- with $a.FM.Cover }}
+  <div class="article-cover reveal">
+    <img src="{{ $s.Prefix }}{{ . }}" alt="{{ $a.FM.Title }}">
+  </div>
+  {{- end }}
+
+  <div class="wrap article-body">
+    <div class="prose reveal">{{ $a.Body }}</div>
+    {{- if $a.FM.Quote }}{{ template "quote" $a.FM }}{{ end }}
+
+    <div class="article-foot">
+      <div class="article-author">
+        <img class="avatar" src="{{ $s.Prefix }}images/avatar.jpg" alt="{{ $s.Author }}" loading="lazy">
+        <div>
+          <div class="article-author-name">{{ $s.Author }}</div>
+          <div class="article-author-role">{{ t "author_role" }}</div>
+        </div>
+      </div>
+      <div class="article-nav">
+        {{- with $a.Prev }}
+        <a class="article-nav-link" href="{{ $s.Href .URLPath }}">
+          <span class="article-nav-label">{{ t "next_article" }}</span>
+          <span class="article-nav-title">{{ .FM.Title }}</span>
+        </a>
+        {{- end }}
+        {{- with $a.Next }}
+        <a class="article-nav-link article-nav-link--right" href="{{ $s.Href .URLPath }}">
+          <span class="article-nav-label">{{ t "prev_article" }}</span>
+          <span class="article-nav-title">{{ .FM.Title }}</span>
+        </a>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</article>
+
+{{ template "cta" (dict "Site" $s) }}
+{{ end }}

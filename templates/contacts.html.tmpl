@@ -1,0 +1,73 @@
+{{ define "main" }}
+{{ $s := .Site }}{{ $p := .Page }}{{ $c := $s.Cfg.Contacts }}
+
+<header class="page-hero">
+  <div class="wrap">
+    <div class="page-hero-inner">
+      <div class="page-hero-num reveal">{{ $p.FM.Number }}</div>
+      <div class="page-hero-text">
+        {{- with $p.FM.Kicker }}<p class="eyebrow reveal">{{ . }}</p>{{ end }}
+        <h1 class="page-title reveal">{{ $p.FM.Title }}</h1>
+        {{- with $p.FM.Subtitle }}<p class="page-sub reveal">{{ . }}</p>{{ end }}
+      </div>
+    </div>
+    {{- with $p.FM.Lead }}<p class="page-lead reveal">{{ . }}</p>{{ end }}
+  </div>
+</header>
+
+<section class="section section--contacts">
+  <div class="wrap contacts-grid">
+    <div class="contacts-left">
+      {{- if $p.Body }}<div class="prose reveal">{{ $p.Body }}</div>{{ end }}
+      <div class="contact-list reveal">
+        {{- with $c.Email }}
+        <a class="contact-row" href="mailto:{{ . }}">
+          <span class="contact-label">{{ t "email" }}</span>
+          <span class="contact-value">{{ . }}</span>
+          <span class="contact-arrow" aria-hidden="true">→</span>
+        </a>
+        {{- end }}
+        {{- with $c.Telegram }}
+        <a class="contact-row" href="{{ . }}" target="_blank" rel="noopener">
+          <span class="contact-label">Telegram</span>
+          <span class="contact-value">{{ t "write_telegram" }}</span>
+          <span class="contact-arrow" aria-hidden="true">→</span>
+        </a>
+        {{- end }}
+        {{- with $c.WhatsApp }}
+        <a class="contact-row" href="{{ . }}" target="_blank" rel="noopener">
+          <span class="contact-label">WhatsApp</span>
+          <span class="contact-value">{{ t "write_whatsapp" }}</span>
+          <span class="contact-arrow" aria-hidden="true">→</span>
+        </a>
+        {{- end }}
+        {{- with $c.Phone }}
+        <a class="contact-row" href="tel:{{ . }}">
+          <span class="contact-label">{{ t "phone" }}</span>
+          <span class="contact-value">{{ . }}</span>
+          <span class="contact-arrow" aria-hidden="true">→</span>
+        </a>
+        {{- end }}
+        <div class="contact-row contact-row--static">
+          <span class="contact-label">{{ t "format" }}</span>
+          <span class="contact-value">{{ t "contacts_city" }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="contacts-right reveal">
+      <h2 class="sub-title">{{ t "form_title" }}</h2>
+      <p class="contacts-form-lead">{{ t "form_lead" }}</p>
+      {{ template "form" (dict "Site" $s "Light" true) }}
+    </div>
+  </div>
+</section>
+
+{{- if $p.FM.FAQ }}
+<section class="section">
+  <div class="wrap">
+    <h2 class="sub-title">{{ t "faq_title" }}</h2>
+    {{ template "faq" $p.FM }}
+  </div>
+</section>
+{{- end }}
+{{ end }}

@@ -1,0 +1,61 @@
+# ============================================================
+#  НАСТРОЙКИ САЙТА
+#  Меняйте этот файл — и пересобирайте: go run .
+# ============================================================
+
+title: Человековедение
+subtitle: Антропология внутренней жизни
+
+# Автор проекта (подставляется в шапку, подвал, статьи)
+author: Катерина
+author_role: Автор и создатель проекта
+
+description: Человековедение — антропология внутренней жизни. Индивидуальная и групповая психотерапия, авторские программы, супервизия и библиотека текстов о том, как человек исследует себя.
+
+# Адрес будущего сайта — для sitemap, RSS и превью ссылок
+base_url: https://chelovekovedenie.ru
+# Свой домен для GitHub Pages (создаётся файл CNAME). Оставьте пустым, если домена пока нет.
+domain: chelovekovedenie.ru
+
+# Бегущая строка со словами-темами под первым экраном главной.
+# true — показывать, false — блок полностью убирается (вёрстка без полосы).
+marquee: true
+
+default_lang: ru
+
+languages:
+  - code: ru
+    label: RU
+    name: Русский
+    prefix: ""
+    html_name: ru
+    locale: ru_RU
+  - code: en
+    label: EN
+    name: English
+    prefix: en/
+    html_name: en
+    locale: en_GB
+
+# Куда отправлять заявки из формы.
+# Оставьте пустым — форма соберёт письмо в почтовой программе (mailto).
+# Или укажите адрес обработчика, например Formspree: https://formspree.io/f/xxxxxxx
+form_endpoint: ""
+
+contacts:
+  email: hello@chelovekovedenie.ru
+  telegram: https://t.me/chelovekovedenie
+  whatsapp: ""
+  phone: ""
+  city: Онлайн · весь мир
+  note: Отвечаю в течение одного рабочего дня
+
+socials:
+  - label: Telegram
+    url: https://t.me/chelovekovedenie
+
+footer_note: Проект о том, как человек встречается с собой, — через терапию, группы, тексты и медленное внимание.
+
+# Счётчик аналитики (вставляется как есть в <head>). Например:
+# analytics: '<script defer data-domain="example.com" src="https://plausible.io/js/script.js"></script>'
+analytics: ""

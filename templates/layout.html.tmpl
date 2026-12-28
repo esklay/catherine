@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ .Site.Lang.HTMLName }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }}</title>
+<meta name="description" content="{{ .Description }}">
+<link rel="canonical" href="{{ .Canonical }}">
+<meta name="theme-color" content="#F4F1EB">
+<meta property="og:type" content="{{ if .Article }}article{{ else }}website{{ end }}">
+{{ if .Article }}<meta property="article:published_time" content="{{ .Article.DateISO }}">{{ end }}
+<meta property="og:site_name" content="{{ .Site.Cfg.Title }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ .Description }}">
+<meta property="og:url" content="{{ .Canonical }}">
+<meta property="og:image" content="{{ .OGImage }}">
+<meta property="og:locale" content="{{ .Site.Lang.Locale }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ .Title }}">
+<meta name="twitter:description" content="{{ .Description }}">
+<meta name="twitter:image" content="{{ .OGImage }}">
+<link rel="icon" href="{{ .Site.Prefix }}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ .Site.Prefix }}images/avatar.jpg">
+<link rel="alternate" type="application/rss+xml" title="{{ .Site.Cfg.Title }}" href="{{ .Site.Href "feed.xml" }}">
+{{- range .Alternates }}
+<link rel="alternate" hreflang="{{ .Code }}" href="{{ .Href }}">
+{{- end }}
+{{- with .Site.Cfg.Analytics }}
+{{ $.Site.Cfg.AnalyticsHTML }}
+{{- end }}
+<style>{{ .Site.Styles }}</style>
+</head>
+<body class="{{ .BodyClass }}">
+<a class="skip-link" href="#main">{{ t "skip" }}</a>
+{{ template "header" . }}
+<main id="main">
+{{ template "main" . }}
+</main>
+{{ template "footer" . }}
+<script>{{ .Site.Scripts }}</script>
+</body>
+</html>

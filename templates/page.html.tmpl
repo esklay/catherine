@@ -1,0 +1,76 @@
+{{ define "main" }}
+{{ $s := .Site }}{{ $p := .Page }}
+
+<article class="page">
+{{- $split := and (eq $p.FM.Hero "portrait") (ne $p.FM.Image "") }}
+  <header class="page-hero{{ if $split }} page-hero--split{{ end }}">
+    <div class="wrap">
+      {{- if $split }}
+      <div class="page-hero-grid">
+        <div class="page-hero-col">
+          <div class="page-hero-inner">
+            <div class="page-hero-num reveal">{{ $p.FM.Number }}</div>
+            <div class="page-hero-text">
+              {{- with $p.FM.Kicker }}<p class="eyebrow reveal">{{ . }}</p>{{ end }}
+              <h1 class="page-title reveal">{{ $p.FM.Title }}</h1>
+              {{- with $p.FM.Subtitle }}<p class="page-sub reveal">{{ . }}</p>{{ end }}
+            </div>
+          </div>
+          {{- with $p.FM.Lead }}<p class="page-lead reveal">{{ . }}</p>{{ end }}
+        </div>
+        <div class="page-hero-portrait reveal">
+          <img src="{{ $s.Prefix }}{{ $p.FM.Image }}" alt="{{ $p.FM.ImageAlt }}">
+        </div>
+      </div>
+      {{- else }}
+      <div class="page-hero-inner">
+        <div class="page-hero-num reveal">{{ $p.FM.Number }}</div>
+        <div class="page-hero-text">
+          {{- with $p.FM.Kicker }}<p class="eyebrow reveal">{{ . }}</p>{{ end }}
+          <h1 class="page-title reveal">{{ $p.FM.Title }}</h1>
+          {{- with $p.FM.Subtitle }}<p class="page-sub reveal">{{ . }}</p>{{ end }}
+        </div>
+      </div>
+      {{- with $p.FM.Lead }}<p class="page-lead reveal">{{ . }}</p>{{ end }}
+      {{- end }}
+    </div>
+    {{- if not $split }}{{ with $p.FM.Image }}
+    <div class="page-cover reveal">
+      <img src="{{ $s.Prefix }}{{ . }}" alt="{{ $p.FM.ImageAlt }}" loading="lazy">
+    </div>
+    {{- end }}{{ end }}
+  </header>
+
+  <div class="wrap page-body">
+    <div class="page-main">
+      <div class="prose reveal">{{ $p.Body }}</div>
+      {{- if $p.FM.Cards }}
+      <div class="page-block">{{ template "directions" (dict "Site" $s "Cards" $p.FM.Cards) }}</div>
+      {{- end }}
+      {{- if $p.FM.Quote }}{{ template "quote" $p.FM }}{{ end }}
+      {{- if $p.FM.Events }}
+      <div class="page-block">
+        <h2 class="sub-title">{{ t "events_heading" }}</h2>
+        {{ template "events" (dict "Site" $s "Events" $p.FM.Events) }}
+      </div>
+      {{- end }}
+      {{- if $p.FM.FAQ }}
+      <div class="page-block">
+        <h2 class="sub-title">{{ t "faq_title" }}</h2>
+        {{ template "faq" $p.FM }}
+      </div>
+      {{- end }}
+    </div>
+    <aside class="page-aside">
+      <div class="page-aside-inner">
+        <p class="eyebrow">{{ $p.FM.Number }}</p>
+        <p class="page-aside-sub">{{ $p.FM.Subtitle }}</p>
+        <p class="page-aside-note">{{ t "aside_note" }}</p>
+        <a class="btn btn-sm" href="{{ $s.Href "contacts.html" }}">{{ t "book" }}</a>
+      </div>
+    </aside>
+  </div>
+</article>
+
+{{ template "cta" (dict "Site" $s) }}
+{{ end }}

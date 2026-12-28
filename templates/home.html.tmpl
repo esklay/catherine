@@ -1,0 +1,162 @@
+{{ define "main" }}
+{{ $s := .Site }}{{ $h := .Page }}
+
+<section class="hero" data-slider>
+  <div class="hero-track" data-track>
+    {{- range $i, $sl := $h.FM.Slides }}
+    <article class="slide{{ if eq $i 0 }} is-active{{ end }}" data-slide>
+      <div class="slide-media">
+        <img src="{{ $s.Prefix }}{{ $sl.Image }}" alt="{{ $sl.Title }}"{{ if eq $i 0 }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+      </div>
+      <div class="slide-body wrap">
+        {{- with $sl.Kicker }}<p class="slide-kicker">{{ . }}</p>{{ end }}
+        {{- if eq $i 0 }}
+        <h1 class="slide-title">{{ $sl.Title }}</h1>
+        {{- else }}
+        <p class="slide-title">{{ $sl.Title }}</p>
+        {{- end }}
+        {{- with $sl.Text }}<p class="slide-text">{{ . }}</p>{{ end }}
+        {{- with $sl.CTA }}<a class="btn btn-light" href="{{ if $sl.URL }}{{ $s.Href $sl.URL }}{{ else }}#begin{{ end }}">{{ . }}</a>{{ end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+  <div class="hero-ui wrap">
+    <div class="hero-dots" data-dots></div>
+    <div class="hero-nav">
+      <span class="hero-counter"><span class="hero-counter-cur" data-counter>01</span><span class="hero-counter-total">/ {{ printf "%02d" (len $h.FM.Slides) }}</span></span>
+      <button class="hero-arrow" type="button" data-prev aria-label="{{ t "prev" }}"><span aria-hidden="true">←</span></button>
+      <button class="hero-arrow" type="button" data-next aria-label="{{ t "next" }}"><span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+
+{{- if .Site.Cfg.ShowMarquee }}
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {{- range .Site.Ui.Marquee }}<span class="marquee-item">{{ . }}</span><span class="marquee-sep">{{ template "star" . }}</span>{{ end }}
+    {{- range .Site.Ui.Marquee }}<span class="marquee-item">{{ . }}</span><span class="marquee-sep">{{ template "star" . }}</span>{{ end }}
+  </div>
+</div>
+{{- end }}
+
+<section class="section section--manifesto" id="manifesto">
+  <div class="wrap">
+    <div class="manifesto">
+      <div class="manifesto-left">
+        <p class="eyebrow reveal">{{ template "star" . }}{{ t "manifesto_kicker" }}</p>
+        <h2 class="section-title reveal">{{ th "manifesto_title" }}</h2>
+        <p class="section-lead reveal">{{ t "manifesto_lead" }}</p>
+      </div>
+      <div class="manifesto-right">
+        <div class="prose reveal">{{ $h.Body }}</div>
+        {{ template "quote" $h.FM }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--principles">
+  <div class="wrap">
+    <div class="principles-head">
+      <div class="principles-head-main">
+        <p class="eyebrow reveal">{{ template "star" . }}{{ t "principles_kicker" }}</p>
+        <h2 class="section-title reveal">{{ th "principles_title" }}</h2>
+      </div>
+      <p class="principles-lead reveal">{{ t "principles_lead" }}</p>
+    </div>
+    <div class="principles">
+      {{- range $h.FM.Principles }}
+      <div class="principle reveal">
+        <span class="principle-star">{{ template "star" . }}</span>
+        <span class="principle-word">{{ .Title }}</span>
+        <span class="principle-text">{{ .Text }}</span>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section section--directions">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal">{{ template "star" . }}{{ t "directions_kicker" }}</p>
+        <h2 class="section-title reveal">{{ th "directions_title" }}</h2>
+      </div>
+      <p class="section-lead section-lead--right reveal">{{ t "directions_lead" }}</p>
+    </div>
+    {{ template "directions" (dict "Site" $s "Cards" $h.FM.Cards) }}
+  </div>
+</section>
+
+<section class="section section--author">
+  <div class="wrap author">
+    {{- with $h.FM.Image }}
+    <div class="author-media reveal">
+      <img src="{{ $s.Prefix }}{{ . }}" alt="{{ $s.Author }}" loading="lazy">
+    </div>
+    {{- end }}
+    <div class="author-body">
+      <p class="eyebrow reveal">{{ template "star" . }}{{ t "author_kicker" }}</p>
+      <h2 class="author-name reveal">{{ $s.Author }}</h2>
+      <p class="author-role reveal">{{ t "author_role" }}</p>
+      {{- with $h.FM.AuthorText }}<p class="author-text reveal">{{ . }}</p>{{ end }}
+      <div class="facts reveal">
+        {{- range $h.FM.Facts }}
+        <div class="fact">
+          <div class="fact-value">{{ .Value }}</div>
+          <div class="fact-label">{{ .Label }}</div>
+        </div>
+        {{- end }}
+      </div>
+      <a class="link-arrow reveal" href="{{ $s.Href "about.html" }}">{{ t "about_more" }} <span aria-hidden="true">→</span></a>
+    </div>
+    <span class="author-vertical reveal" aria-hidden="true">{{ t "author_vertical" }}</span>
+  </div>
+</section>
+
+{{- if $h.FM.Privacy }}
+<section class="section section--privacy" id="privacy">
+  <div class="wrap">
+    <div class="privacy-grid">
+      <div class="privacy-main">
+        <p class="eyebrow reveal">{{ template "star" . }}{{ t "privacy_kicker" }}</p>
+        <h2 class="section-title reveal">{{ th "privacy_title" }}</h2>
+        <p class="section-lead reveal">{{ t "privacy_lead" }}</p>
+        <a class="link-arrow reveal" href="{{ $s.Href "privacy.html" }}">{{ t "privacy_more" }} <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="privacy-list">
+        {{- range $h.FM.Privacy }}
+        <li class="privacy-item reveal">
+          <span class="privacy-title">{{ .Title }}</span>
+          <span class="privacy-text">{{ .Text }}</span>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- if .Articles }}
+<section class="section section--library">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal">{{ template "star" . }}{{ t "library_kicker" }}</p>
+        <h2 class="section-title reveal">{{ th "library_title" }}</h2>
+      </div>
+      <a class="link-arrow section-head-link reveal" href="{{ $s.Href "library.html" }}">{{ t "all_articles" }} <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="article-grid article-grid--three">
+      {{- range .Articles }}
+      {{ template "articleCard" ($s.Card .) }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{ template "cta" (dict "Site" $s) }}
+{{ end }}

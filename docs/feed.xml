@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Человековедение</title>
+  <link>https://chelovekovedenie.ru/library.html</link>
+  <description>Человековедение — антропология внутренней жизни. Индивидуальная и групповая психотерапия, авторские программы, супервизия и библиотека текстов о том, как человек исследует себя.</description>
+  <language>ru</language>
+  <lastBuildDate>Mon, 28 Dec 2026 07:09:06 +0000</lastBuildDate>
+  <atom:link href="https://chelovekovedenie.ru/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Внутренняя жизнь как отдельный ландшафт</title>
+    <link>https://chelovekovedenie.ru/library/inner-life.html</link>
+    <guid>https://chelovekovedenie.ru/library/inner-life.html</guid>
+    <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+    <description>Мы привыкли говорить о внутренней жизни метафорами: «глубина», «дно», «свет». Но что если отнестись к ней как к территории, которую можно изучать — с картой, маршрутами и местами, куда лучше не ходить в одиночку.</description>
+  </item>
+  <item>
+    <title>Тревога не враг и не сигнал опасности</title>
+    <link>https://chelovekovedenie.ru/library/anxiety-not-the-enemy.html</link>
+    <guid>https://chelovekovedenie.ru/library/anxiety-not-the-enemy.html</guid>
+    <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+    <description>Тревогу принято либо подавлять, либо слушаться. Оба подхода оставляют человека наедине с системой, которая требует внимания, но не получает его.</description>
+  </item>
+  <item>
+    <title>Что происходит в группе, когда никто не говорит</title>
+    <link>https://chelovekovedenie.ru/library/silence-in-group.html</link>
+    <guid>https://chelovekovedenie.ru/library/silence-in-group.html</guid>
+    <pubDate>Tue, 15 Sep 2026 00:00:00 +0000</pubDate>
+    <description>Пауза в групповой работе пугает больше любого конфликта. Разбираем, почему молчание — самый содержательный момент встречи и как с ним обходиться.</description>
+  </item>
+</channel>
+</rss>

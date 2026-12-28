@@ -1,0 +1,56 @@
+{{ define "form" }}
+{{- $s := .Site }}{{ $light := .Light }}
+<form class="form{{ if $light }} form--light{{ end }}" data-form data-endpoint="{{ $s.Cfg.FormEndpoint }}" data-mail="{{ $s.Cfg.Contacts.Email }}" novalidate
+      data-success-text="{{ t "form_success" }}"
+      data-error-text="{{ t "form_error" }}"
+      data-invalid-text="{{ t "form_invalid" }}">
+  <div class="field">
+    <label for="f-name">{{ t "form_name" }}</label>
+    <input class="input" id="f-name" name="name" type="text" autocomplete="name" required placeholder="{{ t "form_name_ph" }}">
+  </div>
+  <div class="field">
+    <label for="f-contact">{{ t "form_contact" }}</label>
+    <input class="input" id="f-contact" name="contact" type="text" autocomplete="email" required placeholder="{{ t "form_contact_ph" }}">
+  </div>
+  <div class="field field--full">
+    <label for="f-topic">{{ t "form_topic" }}</label>
+    <select class="input" id="f-topic" name="topic">
+      <option>{{ t "topic_individual" }}</option>
+      <option>{{ t "topic_group" }}</option>
+      <option>{{ t "topic_programs" }}</option>
+      <option>{{ t "topic_supervision" }}</option>
+      <option>{{ t "topic_other" }}</option>
+    </select>
+  </div>
+  <div class="field field--full">
+    <label for="f-message">{{ t "form_message" }}</label>
+    <textarea class="input" id="f-message" name="message" rows="3" placeholder="{{ t "form_message_ph" }}"></textarea>
+  </div>
+  <div class="field field--full form-foot">
+    <button class="btn btn-light" type="submit">{{ t "form_submit" }}</button>
+    <p class="form-note">{{ t "form_note" }}</p>
+  </div>
+  <p class="form-status" data-form-status hidden></p>
+</form>
+{{ end }}
+
+{{ define "cta" }}
+{{- $s := .Site }}
+<section class="cta" id="begin">
+  <div class="wrap cta-inner">
+    <div class="cta-text">
+      <p class="eyebrow eyebrow--light reveal">{{ template "star" . }}{{ t "cta_eyebrow" }}</p>
+      <h2 class="cta-title reveal">{{ th "cta_title" }}</h2>
+      <p class="cta-lead reveal">{{ t "cta_text" }}</p>
+      <ul class="cta-contacts reveal">
+        {{- with $s.Cfg.Contacts.Email }}<li><span>{{ t "email" }}</span><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+        {{- with $s.Cfg.Contacts.Telegram }}<li><span>Telegram</span><a href="{{ . }}" target="_blank" rel="noopener">{{ t "write_telegram" }}</a></li>{{ end }}
+        {{- with $s.Cfg.Contacts.WhatsApp }}<li><span>WhatsApp</span><a href="{{ . }}" target="_blank" rel="noopener">{{ t "write_whatsapp" }}</a></li>{{ end }}
+      </ul>
+    </div>
+    <div class="cta-form">
+      {{ template "form" (dict "Site" $s "Light" false) }}
+    </div>
+  </div>
+</section>
+{{ end }}

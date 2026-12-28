@@ -1,0 +1,48 @@
+{{ define "header" }}
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ .Site.Home }}">
+      <span class="brand-title">{{ .Site.Cfg.Title }}</span>
+      <span class="brand-sub">{{ t "site_subtitle" }}</span>
+    </a>
+    <nav class="nav" aria-label="{{ t "nav" }}">
+      {{- range .Site.Nav }}
+      <a class="nav-link{{ if .Active }} is-active{{ end }}" href="{{ $.Site.Href .Href }}">{{ .Label }}</a>
+      {{- end }}
+    </nav>
+    <div class="header-tools">
+      <div class="lang-switch" data-lang-switch>
+        <button class="lang-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-label="{{ t "language" }}">
+          <span class="lang-current">{{ .Site.Lang.Label }}</span>
+          <span class="lang-arrow" aria-hidden="true">▾</span>
+        </button>
+        <ul class="lang-dropdown" role="menu">
+          {{- range .Site.Langs }}
+          <li role="none"><a class="lang-link{{ if .Active }} is-active{{ end }}" href="{{ .Href }}" role="menuitem" hreflang="{{ .Code }}" lang="{{ .Code }}">{{ .Name }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+      <a class="btn btn-sm header-cta" href="{{ .Site.Href "contacts.html" }}">{{ t "book_short" }}</a>
+      <button class="burger" type="button" data-burger aria-label="{{ t "menu" }}" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-menu hidden>
+  <div class="mobile-menu-inner">
+    <nav class="mobile-nav" aria-label="{{ t "nav" }}">
+      {{- range .Site.Nav }}
+      <a href="{{ $.Site.Href .Href }}"><span class="mobile-num">{{ .Number }}</span>{{ .Label }}</a>
+      {{- end }}
+    </nav>
+    <div class="mobile-menu-foot">
+      <div class="mobile-contacts">
+        {{- with .Site.Cfg.Contacts.Email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+        {{- with .Site.Cfg.Contacts.Telegram }}<a href="{{ . }}" target="_blank" rel="noopener">Telegram</a>{{ end }}
+      </div>
+    </div>
+  </div>
+</div>
+{{ end }}

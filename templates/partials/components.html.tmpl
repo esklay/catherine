@@ -1,0 +1,93 @@
+{{ define "star" }}<svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>{{ end }}
+
+{{ define "articleCard" }}
+{{- $s := .Site }}{{ $d := .Doc }}
+<a class="acard reveal" href="{{ $s.Href $d.URLPath }}" data-tag="{{ $d.FM.Tag }}">
+  {{- with $d.FM.Cover }}
+  <div class="acard-media">
+    <img src="{{ $s.Prefix }}{{ . }}" alt="{{ $d.FM.Title }}" loading="lazy">
+  </div>
+  {{- end }}
+  <div class="acard-body">
+    <div class="acard-meta">
+      {{- with $d.DateHuman }}<time datetime="{{ $d.DateISO }}">{{ . }}</time>{{ end }}
+      {{- with $d.FM.Tag }}<span class="dot">·</span><span>{{ . }}</span>{{ end }}
+    </div>
+    <h3 class="acard-title">{{ $d.FM.Title }}</h3>
+    {{- with $d.FM.Lead }}<p class="acard-text">{{ . }}</p>{{ end }}
+    <span class="link-arrow">{{ t "read_more" }} <span aria-hidden="true">→</span></span>
+  </div>
+</a>
+{{ end }}
+
+{{ define "cards" }}
+<div class="cards">
+  {{- range .Site.PagesCards }}
+  {{ end }}
+</div>
+{{ end }}
+
+{{ define "directions" }}
+{{- $s := .Site }}{{ $items := .Cards }}
+<div class="cards">
+  {{- range $i, $c := $items }}
+  <a class="card reveal" href="{{ $s.Href $c.URL }}">
+    <span class="card-top">
+      <span class="card-num">{{ template "star" . }}{{ with $c.Number }}<span>{{ . }}</span>{{ end }}</span>
+      {{- with $c.Meta }}<span class="card-meta">{{ . }}</span>{{ end }}
+    </span>
+    <span class="card-title">{{ $c.Title }}</span>
+    <span class="card-text">{{ $c.Text }}</span>
+    <span class="card-arrow" aria-hidden="true">→</span>
+  </a>
+  {{- end }}
+</div>
+{{ end }}
+
+{{ define "events" }}
+{{- $s := .Site }}{{ $items := .Events }}
+<div class="events">
+  <div class="events-head">
+    <span>{{ t "events_dates" }}</span>
+    <span>{{ t "events_title_col" }}</span>
+    <span>{{ t "events_format" }}</span>
+    <span>{{ t "events_price" }}</span>
+    <span></span>
+  </div>
+  {{- range $items }}
+  <div class="event">
+    <div class="event-dates">{{ .Dates }}</div>
+    <div class="event-title">
+      <span>{{ .Title }}</span>
+      {{- with .Place }}<span class="event-place">{{ . }}</span>{{ end }}
+    </div>
+    <div class="event-format">{{ .Format }}</div>
+    <div class="event-price">{{ .Price }}</div>
+    <div class="event-cta">
+      {{- if .URL }}<a class="btn btn-sm" href="{{ $s.Href .URL }}">{{ t "event_book" }}</a>{{ else }}<span class="event-status">{{ .Status }}</span>{{ end }}
+    </div>
+  </div>
+  {{- end }}
+</div>
+{{ end }}
+
+{{ define "faq" }}
+{{- $items := .FAQ }}
+<div class="faq">
+  {{- range $items }}
+  <details>
+    <summary>{{ .Q }}</summary>
+    <div class="faq-body">{{ .A }}</div>
+  </details>
+  {{- end }}
+</div>
+{{ end }}
+
+{{ define "quote" }}
+{{- with .Quote }}
+<figure class="quote reveal">
+  <blockquote>{{ . }}</blockquote>
+  {{- if $.QuoteAuthor }}<figcaption>{{ $.QuoteAuthor }}{{ with $.QuoteRole }}<span>{{ . }}</span>{{ end }}</figcaption>{{ end }}
+</figure>
+{{- end }}
+{{ end }}

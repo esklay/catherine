@@ -1,0 +1,97 @@
+author_name: Katerina
+# Interface strings (English)
+months: [January, February, March, April, May, June, July, August, September, October, November, December]
+
+language: Site language
+skip: Skip to content
+nav: Navigation
+menu: Menu
+contacts: Contact
+book: Get in touch
+book_short: Contact
+prev: Previous slide
+next: Next slide
+
+manifesto_kicker: "02 · Manifesto"
+manifesto_title: "What does it mean to <em>know yourself</em>?"
+manifesto_lead: Self-inquiry is not a search for flaws — it is a chance to see more. Below is a short manifesto of the project.
+
+directions_kicker: "03 — 08"
+directions_title: "Directions of <em>inquiry</em>"
+directions_lead: Five formats of work and one library of texts. You can start anywhere — what matters is that the place is yours.
+
+author_kicker: About the author
+about_more: More about the author
+library_kicker: Library
+library_title: "Texts for <em>slow reading</em>"
+all_articles: All articles
+read_more: Read
+min_read: min read
+back_to_library: All articles
+next_article: Next article
+prev_article: Previous article
+tags_all: All
+
+events_heading: Upcoming dates
+events_dates: Dates
+events_title_col: Event
+events_format: Format
+events_price: Fee
+event_book: Enquire
+aside_note: Usually the first session is a meeting and a conversation about what brings you here.
+faq_title: Frequently asked
+
+cta_eyebrow: Begin the inquiry
+cta_title: "The first step is a <em>letter</em>"
+cta_text: Tell me in a few words what is happening and what you would like. I will reply and suggest a format — individual work, a group, a program or supervision.
+
+email: Email
+phone: Phone
+format: Format
+write_telegram: Message on Telegram
+write_whatsapp: Message on WhatsApp
+
+form_title: Send an enquiry
+form_lead: Fill in the short form or write directly — whichever suits you.
+form_name: Name
+form_name_ph: How should I address you
+form_contact: Contact
+form_contact_ph: Email or phone
+form_topic: What brings you here
+form_message: A few words about your request
+form_message_ph: Something about what matters now
+form_submit: Send
+form_note: An enquiry commits you to nothing. The form opens your mail app — your message travels directly, never through this site.
+form_success: Thank you! Your message is on its way — I will reply within a working day.
+form_error: The form could not be sent. Please write directly.
+form_invalid: Please add your name and a contact so I can reply.
+
+topic_individual: Individual work
+topic_group: Group work
+topic_programs: Programs and training
+topic_supervision: Supervision
+topic_other: I am not sure yet
+
+footer_note: A project about how a person meets themselves — through therapy, groups, texts and slow attention.
+
+not_found_kicker: "Page not found"
+not_found_lead: "This page does not exist — it may have moved. The library and the other sections are still here."
+not_found_text: 'Go back to the <a href="index.html">home page</a> or open the <a href="library.html">library</a>.'
+marquee: [Psychotherapy, Groups, Supervision, Training, Library, The anthropology of inner life, Slow attention]
+site_subtitle: "Anthropology of inner life"
+contacts_city: "Online · worldwide"
+privacy_kicker: "Privacy"
+privacy_title: "What happens in therapy stays <em>between us</em>"
+privacy_lead: "We do not hand our clients' data to third parties or to state authorities — under any request. This is not small print at the bottom of a page; it is a condition without which therapy does not work."
+privacy_more: "More on privacy"
+privacy_page_title: "Privacy"
+privacy_page_subtitle: "What this project does and does not do with your data"
+privacy_page_kicker: "A principle of the project"
+privacy_page_lead: "Therapy begins with trust. Trust begins with people knowing exactly as much about you as you chose to tell them, and not a line more."
+privacy_page_menu: "Privacy"
+footer_privacy: "This site uses no analytics, cookies or third-party fonts — not a single request leaves for someone else's server."
+principles_kicker: "Principles of work"
+principles_title: "Four words the practice rests on"
+principles_lead: "Not a method and not a promise of results. More like the conditions without which a conversation stays a polite exchange of opinions."
+author_vertical: "In practice since 2011"
+author_role: "Author and founder of the project"
